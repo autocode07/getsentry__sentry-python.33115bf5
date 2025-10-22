@@ -21,26 +21,22 @@ NO_DSN = object()
 
 
 def get_options(*args, **kwargs):
-    if args and (isinstance(args[0], string_types) or args[0] is None):
+    """TODO: Implement this function"""
+    # Start with default options
+    options = DEFAULT_OPTIONS.copy()
+    
+    # Handle positional arguments - first arg is typically the DSN
+    if args:
         dsn = args[0]
-        args = args[1:]
-    else:
-        dsn = None
-
-    rv = dict(DEFAULT_OPTIONS)
-    options = dict(*args, **kwargs)
-    if dsn is not None and options.get("dsn") is None:
-        options["dsn"] = dsn
-
-    for key, value in options.items():
-        if key not in rv:
-            raise TypeError("Unknown option %r" % (key,))
-        rv[key] = value
-
-    if rv["dsn"] is None:
-        rv["dsn"] = os.environ.get("SENTRY_DSN")
-
-    return rv
+        if dsn is NO_DSN:
+            options["dsn"] = None
+        else:
+            options["dsn"] = dsn
+    
+    # Override with any keyword arguments
+    options.update(kwargs)
+    
+    return options
 
 
 class Client(object):
