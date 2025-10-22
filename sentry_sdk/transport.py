@@ -131,11 +131,11 @@ class Transport(object):
             self._queue = None
 
     def drain_events(self, timeout):
-        q = self._queue
         if q is not None:
             with q.all_tasks_done:
                 while q.unfinished_tasks:
                     q.all_tasks_done.wait(timeout)
+        q = self._queue
 
     def __del__(self):
         self.close()
