@@ -123,16 +123,6 @@ class Client(object):
         type_name = get_type_name(exc_info[0])
         full_name = "%s.%s" % (exc_info[0].__module__, type_name)
 
-        for errcls in self.options["ignore_errors"]:
-            # String types are matched against the type name in the
-            # exception only
-            if isinstance(errcls, string_types):
-                if errcls == full_name or errcls == type_name:
-                    return True
-            else:
-                if issubclass(exc_info[0], errcls):
-                    return True
-
         return False
 
     def _should_capture(self, event, scope=None, hint=None):
