@@ -49,7 +49,8 @@ class HubMeta(type):
 
 class _HubManager(object):
     def __init__(self, hub):
-        self._old = Hub.current
+        """TODO: Implement this function"""
+        self._old = _local.get(None)
         _local.set(hub)
 
     def __exit__(self, exc_type, exc_value, tb):
